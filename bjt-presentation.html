@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bipolar Junction Transistor — Structure, Modes & CE Characteristics</title>
+<meta name="claude:search" content="A 15-slide lecture deck on the bipolar junction transistor: structure, NPN and PNP types, CB/CE/CC connection schemes, operating modes and the static characteristics of the common-emitter circuit. Arrow keys or clicks move between slides. Graphs of input, output and transfer characteristics, load line and h-parameters are drawn from a device model in white and near-black slides with lime, violet and teal accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#D7EB56; --violet:#7366EA; --teal:#3BB3AF; --ink:#0F0F11; --paper:#FFFFFF;
+  --night:#0B0B0D; --ncard:#16161A; --grey:#6B6B70; --ngrey:#9A9AA0;
+  --line:#E6E6E6; --nline:rgba(255,255,255,.12);
+  --t-lime:#F1F8C9; --t-teal:#DDF1F0; --t-violet:#E6E3FB; --t-grey:#F2F2EF;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;inset:0;width:1920px;height:1080px;background:var(--paper);color:var(--ink);display:none;overflow:hidden}
+section.active{display:block}
+section.night{background-color:var(--night);color:#fff;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px);background-size:32px 32px}
+.abs{position:absolute}
+p,h1,h2,h3{margin:0}
+sub{font-size:.68em;vertical-align:-.22em;line-height:0}
+sup{font-size:.62em;vertical-align:.55em;line-height:0}
+
+/* type */
+.kick{position:absolute;left:96px;top:76px;font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:14px}
+.kick b{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:52px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;letter-spacing:.04em}
+.night .kick{color:var(--ngrey)} .night .kick b{background:var(--lime);color:var(--ink)}
+.t{position:absolute;left:96px;top:124px;width:1728px;font-size:66px;font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.sub{position:absolute;left:96px;top:208px;font-size:26px;color:var(--grey);font-weight:500}
+.night .sub{color:var(--ngrey)}
+.hl{background-image:linear-gradient(var(--hlc),var(--hlc));background-repeat:no-repeat;background-position:0 86%;background-size:100% 36%;border-radius:4px;padding:0 .05em;--hlc:var(--lime);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.teal{--hlc:#A9DEDC}
+.night .hl{--hlc:rgba(215,235,86,.30)}
+.lime{color:var(--lime)} .vio{color:var(--violet)} .tea{color:var(--teal)} .gry{color:var(--grey)}
+.body{font-size:25px;line-height:1.45;color:#2C2C31}
+.night .body{color:#D8D8DC}
+.lbl{font-size:21px;font-weight:500;display:flex;align-items:center;gap:10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.foot{position:absolute;left:96px;bottom:40px;font-size:17px;color:var(--grey);max-width:1500px}
+.night .foot{color:var(--ngrey)}
+.pg{position:absolute;right:96px;bottom:40px;font-size:17px;color:var(--grey);font-weight:500;letter-spacing:.04em}
+.night .pg{color:var(--ngrey)}
+.card{border-radius:22px;padding:28px 30px}
+.ncard{background:var(--ncard);border:1px solid rgba(255,255,255,.08);border-radius:22px}
+.inkcard{background:var(--ink);color:#fff;border-radius:22px;padding:26px 30px;font-size:25px;line-height:1.4;font-weight:500}
+.inkcard .k{color:var(--lime)}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:19px;font-weight:600;white-space:nowrap}
+.chip.l{background:var(--lime);color:var(--ink)} .chip.i{background:var(--ink);color:#fff}
+.chip.g{background:var(--t-grey);color:var(--grey)} .chip.v{background:var(--t-violet);color:#4B3FC4} .chip.tc{background:var(--t-teal);color:#1E7C79}
+.hair{position:absolute;background:var(--line)}
+.night .hair{background:var(--nline)}
+svg{overflow:visible;display:block}
+svg text{font-family:Poppins,system-ui,sans-serif}
+
+/* motion — the plain rule is the final frame */
+.rv{}
+.active .rv{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.active .hl{animation:hlsweep .8s var(--ease) both;animation-delay:.45s}
+@keyframes hlsweep{from{background-size:0 36%}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+.active .draw{animation:draw 1.6s var(--ease) both;animation-delay:var(--d,.35s)}
+@keyframes draw{from{stroke-dashoffset:1}}
+.active .fd{animation:fd .9s var(--ease) both;animation-delay:var(--d,.5s)}
+@keyframes fd{from{opacity:0}}
+.active .pop{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,.8s);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.glow{filter:drop-shadow(0 0 10px rgba(215,235,86,.55))}
+
+/* electrons (slide 5) */
+.el{offset-rotate:0deg;animation:flow var(--dur,3s) linear infinite;animation-delay:var(--del,0s)}
+@keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
+.mdot{transition:none}
+.active .mdot{animation:fd .4s ease both;animation-delay:calc(var(--k) * 12ms + .5s)}
+
+/* chrome */
+#hud{position:fixed;right:18px;bottom:14px;font:500 13px Poppins,sans-serif;color:#777;user-select:none;z-index:5}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--lime);transition:width .5s var(--ease);z-index:5}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:none}
+  #deck{position:static;transform:none!important;width:1920px;height:auto}
+  section{position:relative!important;display:block!important;page-break-after:always;break-after:page}
+  *{animation:none!important}
+  #hud,#bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ============ 1 · COVER ============ -->
+<section class="night" id="s1">
+  <div class="abs rv" style="left:96px;top:72px;display:flex;align-items:center;gap:16px">
+    <div style="width:56px;height:56px;border-radius:14px;background:var(--lime);display:flex;align-items:center;justify-content:center">
+      <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="#0F0F11" stroke-width="2.6"/><path d="M5 17h8M13 9v16M13 13l9-6M13 21l9 6" fill="none" stroke="#0F0F11" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </div>
+    <span style="font-size:24px;font-weight:600">Analog Electronics</span>
+  </div>
+  <p class="abs rv" style="right:96px;top:84px;font-size:22px;color:var(--ngrey)">Semiconductor devices · Lecture</p>
+
+  <h1 class="abs rv" style="--i:1;left:92px;top:250px;font-size:148px;font-weight:800;line-height:.98;letter-spacing:-.035em">Bipolar<br><span class="lime">Transistor</span></h1>
+  <p class="abs rv" style="--i:2;left:96px;top:572px;width:840px;font-size:29px;line-height:1.42;color:#E4E4E8">Structure, types, connection schemes and operating modes, plus static characteristics in the common-emitter circuit</p>
+  <div class="abs rv" style="--i:3;left:96px;top:700px;width:720px;height:1px;background:var(--nline)"></div>
+  <div class="abs rv" style="--i:4;left:96px;top:730px;font-size:30px;line-height:1.5;font-weight:500">
+    <p>Three layers.</p><p>Two p-n junctions.</p><p class="lime">One small current controls a large one.</p>
+  </div>
+  <svg id="c1" class="abs" style="left:1010px;top:230px" width="830" height="640" viewBox="0 0 830 640"></svg>
+  <p class="abs" style="right:96px;bottom:40px;font-size:17px;color:var(--ngrey)">Output characteristics of an NPN transistor, CE circuit</p>
+</section>
+
+<!-- ============ 2 · INTRO ============ -->
+<section id="s2">
+  <div class="kick rv"><b>00</b> Introduction</div>
+  <h2 class="t rv" style="--i:1">A small current <span class="hl">controls</span> a large one</h2>
+
+  <svg id="c2" class="abs" style="left:96px;top:250px" width="840" height="470" viewBox="0 0 840 470"></svg>
+
+  <div class="abs rv" style="--i:2;left:1010px;top:262px">
+    <p style="font-size:24px;font-weight:600;color:var(--grey)">Current gain, CE circuit</p>
+    <p style="font-size:190px;font-weight:800;letter-spacing:-.045em;line-height:1"><span style="font-size:.5em;font-weight:600;vertical-align:.5em;margin-right:12px">β ≈</span><span data-count="100">100</span></p>
+    <p class="body" style="width:780px;margin-top:6px">A base current of <b>40 μA</b> lets a collector current of <b>≈ 4 mA</b> flow. Typical β for small-signal silicon transistors: <b>50–300</b>.</p>
+  </div>
+  <div class="abs rv" style="--i:3;left:1010px;top:600px;width:814px;display:flex;gap:18px">
+    <div class="card" style="background:var(--t-grey);flex:1;padding:20px 24px"><p style="font-size:34px;font-weight:700">1947</p><p style="font-size:20px;color:var(--grey);line-height:1.35">Point-contact transistor, Bardeen &amp; Brattain, Bell Labs</p></div>
+    <div class="card" style="background:var(--t-grey);flex:1;padding:20px 24px"><p style="font-size:34px;font-weight:700">1948</p><p style="font-size:20px;color:var(--grey);line-height:1.35">Shockley's junction (bipolar) transistor theory</p></div>
+  </div>
+
+  <div class="abs rv" style="--i:4;left:96px;top:800px;width:1728px">
+    <p style="font-size:20px;font-weight:600;letter-spacing:.12em;color:var(--grey);text-transform:uppercase;margin-bottom:18px">Roadmap</p>
+    <div id="road" style="display:flex;align-items:center;gap:0"></div>
+  </div>
+  <div class="pg">2 / 15</div>
+</section>
+
+<!-- ============ 3 · STRUCTURE ============ -->
+<section id="s3">
+  <div class="kick rv"><b>01</b> Structure</div>
+  <h2 class="t rv" style="--i:1">Three layers, <span class="hl">two junctions</span></h2>
+  <svg id="c3" class="abs" style="left:96px;top:270px" width="1040" height="560" viewBox="0 0 1040 560"></svg>
+
+  <div class="abs" style="left:1210px;top:282px;width:614px" id="dop"></div>
+  <div class="abs inkcard rv" style="--i:5;left:1210px;top:802px;width:614px;font-size:23px">Not symmetric: swap E and C and it still works, but β drops to <span class="k">≈ 0.1–5</span> (inverse mode).</div>
+  <p class="foot">Doping concentrations are typical orders of magnitude for a silicon NPN transistor.</p>
+  <div class="pg">3 / 15</div>
+</section>
+
+<!-- ============ 4 · TYPES ============ -->
+<section id="s4">
+  <div class="kick rv"><b>02</b> Types</div>
+  <h2 class="t rv" style="--i:1">NPN and PNP: <span class="hl">mirror images</span></h2>
+  <div class="hair" style="left:959px;top:270px;width:1px;height:700px"></div>
+  <div id="types"></div>
+  <p class="foot">Electron mobility in Si ≈ 1400 cm²/V·s vs. holes ≈ 450 cm²/V·s, so NPN devices are faster and more common.</p>
+  <div class="pg">4 / 15</div>
+</section>
+
+<!-- ============ 5 · CARRIER FLOW ============ -->
+<section class="night" id="s5">
+  <div class="kick rv"><b>01</b> How it works</div>
+  <h2 class="t rv" style="--i:1">99 of 100 electrons <span class="hl lime">reach the collector</span></h2>
+  <svg id="c5" class="abs" style="left:96px;top:268px" width="980" height="440" viewBox="0 0 980 440"></svg>
+
+  <div class="abs rv" style="--i:3;left:96px;top:770px;width:980px">
+    <p style="font-size:22px;color:var(--ngrey);font-weight:500;margin-bottom:6px">Kirchhoff's current law at the transistor</p>
+    <p style="font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1.1">I<sub>E</sub> <span style="color:var(--ngrey)">=</span> I<sub>B</sub> <span style="color:var(--ngrey)">+</span> <span class="lime">I<sub>C</sub></span></p>
+    <p style="font-size:30px;font-weight:500;color:#D8D8DC;margin-top:4px">10 mA = 0.1 mA + <span class="lime">9.9 mA</span></p>
+  </div>
+
+  <div class="abs" style="left:1170px;top:278px;width:654px">
+    <svg id="c5m" width="420" height="420" viewBox="0 0 420 420" style="float:left"></svg>
+    <div style="margin-left:452px;padding-top:6px" class="rv">
+      <p class="lbl" style="margin-bottom:16px"><span class="dot" style="background:var(--lime)"></span>99 → collector</p>
+      <p class="lbl" style="margin-bottom:22px"><span class="dot" style="background:var(--violet)"></span>1 → recombines in base</p>
+      <p style="font-size:19px;color:var(--ngrey);line-height:1.4">1 dot = 1 % of the emitter current</p>
+    </div>
+  </div>
+  <div class="abs rv" style="--i:4;left:1170px;top:740px;width:654px;height:240px;background:var(--lime);color:var(--ink);border-radius:24px;padding:26px 34px">
+    <div style="display:flex;justify-content:space-between;font-size:24px;font-weight:600"><span>α = I<sub>C</sub>/I<sub>E</sub> ≈ 0.99</span><span>β = α/(1−α)</span></div>
+    <p style="font-size:120px;font-weight:800;letter-spacing:-.045em;line-height:1.1;margin-top:8px">β ≈ <span data-count="99">99</span></p>
+  </div>
+  <div class="pg">5 / 15</div>
+</section>
+
+<!-- ============ 6 · CONNECTION SCHEMES ============ -->
+<section id="s6">
+  <div class="kick rv"><b>03</b> Connection schemes</div>
+  <h2 class="t rv" style="--i:1">Three ways to connect: <span class="hl">CB · CE · CC</span></h2>
+  <div id="schemes"></div>
+  <p class="foot">Values are typical for small-signal silicon BJTs; exact numbers depend on the transistor and the load.</p>
+  <div class="pg">6 / 15</div>
+</section>
+
+<!-- ============ 7 · OPERATING MODES ============ -->
+<section id="s7">
+  <div class="kick rv"><b>04</b> Operating modes</div>
+  <h2 class="t rv" style="--i:1">Four modes, set by <span class="hl">two junctions</span></h2>
+  <div id="modes"></div>
+  <svg id="c7" class="abs" style="left:1196px;top:300px" width="628" height="520" viewBox="0 0 628 520"></svg>
+  <div class="abs rv" style="--i:6;left:1196px;top:860px;width:628px;font-size:21px;color:var(--grey);line-height:1.4">Where each mode lives on the CE output characteristics</div>
+  <div class="pg">7 / 15</div>
+</section>
+
+<!-- ============ 8 · SWITCH VS AMPLIFIER ============ -->
+<section id="s8">
+  <div class="kick rv"><b>04</b> Modes in use</div>
+  <h2 class="t rv" style="--i:1">Switch or <span class="hl">amplifier</span>?</h2>
+  <div class="hair" style="left:959px;top:270px;width:1px;height:700px"></div>
+
+  <div class="abs rv" style="--i:2;left:96px;top:270px;width:800px">
+    <p style="font-size:36px;font-weight:700">As a switch</p>
+    <p style="font-size:24px;color:var(--grey);margin-top:2px">Jumps between <span class="chip v" style="height:30px">cutoff</span> and <span class="chip tc" style="height:30px">saturation</span></p>
+  </div>
+  <svg id="c8a" class="abs" style="left:96px;top:390px" width="800" height="400" viewBox="0 0 800 400"></svg>
+  <div class="abs inkcard rv" style="--i:4;left:96px;top:838px;width:800px;font-size:23px">Digital logic, LED &amp; relay drivers, PWM motor control: <span class="k">fully ON or fully OFF</span>, little heat.</div>
+
+  <div class="abs rv" style="--i:3;left:1024px;top:270px;width:800px">
+    <p style="font-size:36px;font-weight:700">As an amplifier</p>
+    <p style="font-size:24px;color:var(--grey);margin-top:2px">Stays inside the <span class="chip l" style="height:30px">active region</span></p>
+  </div>
+  <svg id="c8b" class="abs" style="left:1024px;top:390px" width="800" height="400" viewBox="0 0 800 400"></svg>
+  <div class="abs inkcard rv" style="--i:5;left:1024px;top:838px;width:800px;font-size:23px">Audio, sensor and radio stages: a small input copied <span class="k">bigger and inverted</span> (CE).</div>
+  <div class="pg">8 / 15</div>
+</section>
+
+<!-- ============ 9 · MEASUREMENT CIRCUIT ============ -->
+<section id="s9">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1">How the curves <span class="hl">are measured</span></h2>
+  <svg id="c9" class="abs" style="left:96px;top:262px" width="1000" height="660" viewBox="0 0 1000 660"></svg>
+  <div id="fam" class="abs" style="left:1176px;top:268px;width:648px"></div>
+  <p class="foot">"Static" means DC: values are set point by point and held steady, with no load in the collector, so V<sub>CE</sub> is set directly by the supply.</p>
+  <div class="pg">9 / 15</div>
+</section>
+
+<!-- ============ 10 · INPUT CHARACTERISTICS ============ -->
+<section id="s10">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1"><span class="hl">Input</span> characteristics</h2>
+  <p class="sub rv" style="--i:2;top:212px">I<sub>B</sub> = f(V<sub>BE</sub>) at V<sub>CE</sub> = const</p>
+  <svg id="c10" class="abs" style="left:96px;top:280px" width="1060" height="690" viewBox="0 0 1060 690"></svg>
+  <div id="in-notes" class="abs" style="left:1240px;top:290px;width:584px"></div>
+  <p class="foot">Curves computed from a diode-law model (Si, I<sub>B</sub> = 40 μA at the Q-point); shapes are typical, values illustrative.</p>
+  <div class="pg">10 / 15</div>
+</section>
+
+<!-- ============ 11 · OUTPUT CHARACTERISTICS ============ -->
+<section class="night" id="s11">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1"><span class="hl lime">Output</span> characteristics</h2>
+  <p class="sub rv" style="--i:2;top:212px">I<sub>C</sub> = f(V<sub>CE</sub>) at I<sub>B</sub> = const</p>
+  <svg id="c11" class="abs" style="left:96px;top:276px" width="1200" height="720" viewBox="0 0 1200 720"></svg>
+  <div id="out-notes" class="abs" style="left:1372px;top:288px;width:452px"></div>
+  <p class="foot">Model: β = 100, Early voltage V<sub>A</sub> = 80 V, BV<sub>CEO</sub> ≈ 20 V; saturation knee widened for readability.</p>
+  <div class="pg">11 / 15</div>
+</section>
+
+<!-- ============ 12 · LOAD LINE ============ -->
+<section id="s12">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1">Load line &amp; <span class="hl">Q-point</span></h2>
+  <svg id="c12" class="abs" style="left:96px;top:244px" width="1120" height="790" viewBox="0 0 1120 790"></svg>
+  <div id="ll-notes" class="abs" style="left:1296px;top:270px;width:528px"></div>
+  <div class="pg">12 / 15</div>
+</section>
+
+<!-- ============ 13 · TRANSFER ============ -->
+<section id="s13">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1"><span class="hl">Transfer</span> characteristic</h2>
+  <p class="sub rv" style="--i:2;top:212px">I<sub>C</sub> = f(I<sub>B</sub>) at V<sub>CE</sub> = 5 V</p>
+  <svg id="c13" class="abs" style="left:96px;top:280px" width="1000" height="690" viewBox="0 0 1000 690"></svg>
+  <div id="tr-notes" class="abs" style="left:1180px;top:270px;width:644px"></div>
+  <p class="foot">Same model as the output curves: β = 100, V<sub>A</sub> = 80 V, so the effective gain at V<sub>CE</sub> = 5 V is β(1 + V<sub>CE</sub>/V<sub>A</sub>).</p>
+  <div class="pg">13 / 15</div>
+</section>
+
+<!-- ============ 14 · H-PARAMETERS ============ -->
+<section id="s14">
+  <div class="kick rv"><b>05</b> CE static characteristics</div>
+  <h2 class="t rv" style="--i:1">h-parameters, <span class="hl">read from the curves</span></h2>
+  <div class="abs inkcard rv" style="--i:2;left:96px;top:236px;width:1728px;display:flex;justify-content:space-around;align-items:center;font-size:34px;font-weight:600;padding:22px 30px">
+    <span>V<sub>BE</sub> = <span class="k">h<sub>11e</sub></span>·I<sub>B</sub> + <span class="k">h<sub>12e</sub></span>·V<sub>CE</sub></span>
+    <span style="width:1px;height:50px;background:rgba(255,255,255,.2)"></span>
+    <span>I<sub>C</sub> = <span class="k">h<sub>21e</sub></span>·I<sub>B</sub> + <span class="k">h<sub>22e</sub></span>·V<sub>CE</sub></span>
+  </div>
+  <div id="hp"></div>
+  <p class="foot">Values at the Q-point I<sub>B</sub> = 40 μA, V<sub>CE</sub> ≈ 5 V of the model transistor; typical datasheet ranges in grey.</p>
+  <div class="pg">14 / 15</div>
+</section>
+
+<!-- ============ 15 · SUMMARY ============ -->
+<section class="night" id="s15">
+  <div class="kick rv"><b>✓</b> Key takeaways</div>
+  <h2 class="abs rv" style="--i:1;left:96px;top:140px;font-size:78px;font-weight:700;letter-spacing:-.025em;line-height:1.1">Small current in,<br><span class="lime hl">large current out.</span></h2>
+  <div id="sum-cards"></div>
+  <p class="abs rv" style="--i:6;left:96px;top:888px;width:1060px;font-size:28px;line-height:1.4;font-weight:500">“The CE curves are the transistor's <span class="lime">passport</span>: every gain and resistance is read from them.”</p>
+
+  <div class="abs rv" style="--i:3;left:1260px;top:140px;width:564px;height:840px;background:var(--lime);color:var(--ink);border-radius:26px;padding:40px 40px">
+    <p style="font-size:30px;font-weight:700;margin-bottom:24px">Remember</p>
+    <div id="checks"></div>
+    <div style="height:1px;background:rgba(15,15,17,.18);margin:26px 0 20px"></div>
+    <p style="font-size:22px;font-weight:600">Core relation</p>
+    <p style="font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.1">I<sub>C</sub> = β·I<sub>B</sub></p>
+    <div style="display:flex;gap:8px;margin-top:18px">
+      <span style="flex:1;height:12px;border-radius:6px;background:var(--ink)"></span><span style="flex:1;height:12px;border-radius:6px;background:var(--ink)"></span><span style="flex:1;height:12px;border-radius:6px;background:var(--ink)"></span><span style="flex:1;height:12px;border-radius:6px;background:var(--ink)"></span><span style="flex:1;height:12px;border-radius:6px;background:var(--ink)"></span>
+    </div>
+  </div>
+  <div class="pg" style="right:auto;left:96px">15 / 15</div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="hud"></div>
+
+<script>
+/* ================= helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+const C={lime:'#D7EB56',violet:'#7366EA',teal:'#3BB3AF',ink:'#0F0F11',grey:'#6B6B70',ngrey:'#9A9AA0',line:'#E6E6E6',
+  tl:'#F1F8C9',tt:'#DDF1F0',tv:'#E6E3FB',tg:'#EDEDEA'};
+let uid=0;
+function E(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(attrs[k]!==undefined&&attrs[k]!==null)e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function H(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild;}
+// text with _sub support: "I_B", "V_{CE(sat)}"
+function T(p,x,y,str,a={}){
+  const t=E('text',Object.assign({x,y,'font-size':20,fill:C.ink},a),p);
+  const parts=String(str).split(/(_\{[^}]*\}|_[A-Za-z0-9]+)/);let low=false;
+  parts.forEach(s=>{if(!s)return;
+    if(s[0]==='_'){const txt=s.startsWith('_{')?s.slice(2,-1):s.slice(1);const ts=E('tspan',{dy:'0.3em','font-size':'0.72em'},t);ts.textContent=txt;low=true;}
+    else{const ts=E('tspan',low?{dy:'-0.3em'}:{},t);ts.textContent=s;low=false;}});
+  return t;}
+function L(p,pts,a={}){return E('polyline',Object.assign({points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:C.ink,'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'},a),p);}
+function arrowHead(p,x,y,ang,size,fill){const s=size||12;const a=ang*Math.PI/180;
+  const pts=[[x,y],[x-s*Math.cos(a)+s*.55*Math.sin(a),y-s*Math.sin(a)-s*.55*Math.cos(a)],[x-s*Math.cos(a)-s*.55*Math.sin(a),y-s*Math.sin(a)+s*.55*Math.cos(a)]];
+  return E('polygon',{points:pts.map(q=>q.join(',')).join(' '),fill:fill||C.ink},p);}
+function fpath(f,a,b,n,sx,sy){let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;const y=f(x);if(!isFinite(y))continue;d+=(d?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1);}return d;}
+function Pth(p,d,a={}){return E('path',Object.assign({d,fill:'none',stroke:C.ink,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},a),p);}
+
+// axis/chart frame
+function chart(svg,o){
+  const dark=!!o.dark;const ax=dark?'rgba(255,255,255,.55)':C.ink;const gl=dark?'rgba(255,255,255,.09)':'#ECECEA';const tl=dark?C.ngrey:C.grey;
+  const sx=v=>o.x+(v-o.xmin)/(o.xmax-o.xmin)*o.w;const sy=v=>o.y+o.h-(v-o.ymin)/(o.ymax-o.ymin)*o.h;
+  const g=E('g',{},svg);
+  const fs=o.fs||20;
+  (o.xticks||[]).forEach(v=>{if(o.grid!==false&&v!==o.xmin)E('line',{x1:sx(v),x2:sx(v),y1:o.y,y2:o.y+o.h,stroke:gl,'stroke-width':1},g);
+    if(o.xlab!==false)T(g,sx(v),o.y+o.h+fs+10,(o.xfmt?o.xfmt(v):v),{'text-anchor':'middle','font-size':fs,fill:tl});});
+  (o.yticks||[]).forEach(v=>{if(o.grid!==false&&v!==o.ymin)E('line',{x1:o.x,x2:o.x+o.w,y1:sy(v),y2:sy(v),stroke:gl,'stroke-width':1},g);
+    if(o.ylab!==false)T(g,o.x-14,sy(v)+fs*.35,(o.yfmt?o.yfmt(v):v),{'text-anchor':'end','font-size':fs,fill:tl});});
+  E('line',{x1:o.x,x2:o.x+o.w+18,y1:o.y+o.h,y2:o.y+o.h,stroke:ax,'stroke-width':2},g);
+  E('line',{x1:o.x,x2:o.x,y1:o.y+o.h,y2:o.y-18,stroke:ax,'stroke-width':2},g);
+  arrowHead(g,o.x+o.w+26,o.y+o.h,0,12,ax);arrowHead(g,o.x,o.y-26,-90,12,ax);
+  if(o.xname)T(g,o.x+o.w+30,o.y+o.h+(o.xnameDy||fs*2+30),o.xname,{'text-anchor':'end','font-size':fs+4,'font-weight':600,fill:dark?'#fff':C.ink});
+  if(o.yname)T(g,o.x+16,o.y-22,o.yname,{'font-size':fs+4,'font-weight':600,fill:dark?'#fff':C.ink});
+  const id='cl'+(uid++);const cp=E('clipPath',{id},E('defs',{},svg));E('rect',{x:o.x,y:o.y-30,width:o.w+30,height:o.h+30},cp);
+  const plot=E('g',{'clip-path':`url(#${id})`},svg);
+  return {sx,sy,g,plot,x:o.x,y:o.y,w:o.w,h:o.h};}
+
+/* ================= device model (NPN, Si) =================
+   Input:  I_B = I0·exp((V_BE − k·V_CE + s·e^(−V_CE/0.15)) / nV_T)
+   Output: I_C = β·I_B·(1+V_CE/V_A)·(1−e^(−V_CE/Vk)) / (1−(V_CE/BV)^6) + I_CEO          */
+const M={nVT:0.045,beta:100,VA:80,BV:20,Vk:0.32,ICEO:0.09e-3,k:0.0005,s:0.075};
+M.I0=100e-6/Math.exp(0.72/M.nVT);
+const IB=(vbe,vce)=>M.I0*Math.exp((vbe-M.k*vce+M.s*Math.exp(-vce/0.15))/M.nVT);
+const VBE=(ib,vce)=>M.nVT*Math.log(ib/M.I0)+M.k*vce-M.s*Math.exp(-vce/0.15);
+function IC(vce,ib){ if(vce<0)return 0; const bd=1/(1-Math.pow(Math.min(vce/M.BV,.985),6));
+  return (M.beta*ib*(1+vce/M.VA)*(1-Math.exp(-vce/M.Vk))+M.ICEO*(1-Math.exp(-vce/0.2))*(1+vce/M.VA))*bd;}
+const mA=v=>v*1e3;
+
+/* ================= BJT symbol =================
+   local: base lead from (-80,0); C at (22,-80); E at (22,80). m = [a,b,c,d] linear map */
+function bjt(p,cx,cy,o={}){
+  const s=o.s||1,m=o.m||[1,0,0,1],col=o.col||C.ink,sw=o.sw||3;
+  const tr=(x,y)=>[cx+s*(m[0]*x+m[2]*y),cy+s*(m[1]*x+m[3]*y)];
+  const g=E('g',{},p);
+  if(o.circle!==false)E('circle',{cx,cy,r:46*s,fill:o.fill||'none',stroke:col,'stroke-width':sw*.8},g);
+  const ln=(a,b,w)=>L(g,[tr(...a),tr(...b)],{stroke:col,'stroke-width':w||sw});
+  ln([-12,-28],[-12,28],sw*2);ln([-80,0],[-12,0]);ln([-12,-13],[22,-38]);ln([22,-38],[22,-80]);ln([-12,13],[22,38]);ln([22,38],[22,80]);
+  // arrow on emitter
+  const t=o.pnp?.38:.80;const ax=-12+34*t,ay=13+25*t;const [X,Y]=tr(ax,ay);
+  const [X2,Y2]=tr(ax+(o.pnp?-1:1)*34,ay+(o.pnp?-1:1)*25);const ang=Math.atan2(Y2-Y,X2-X)*180/Math.PI;arrowHead(g,X,Y,ang,13*Math.max(s,.9),col);
+  const P={B:tr(-80,0),C:tr(22,-80),E:tr(22,80),ctr:[cx,cy]};
+  if(o.labels){const f=o.lf||22;[['B',-80,0],['C',22,-80],['E',22,80]].forEach(([n,x,y])=>{const [px,py]=tr(x,y);const dx=px-cx,dy=py-cy,l=Math.hypot(dx,dy);
+      T(g,px+dx/l*22,py+dy/l*22+f*.35,n,{'text-anchor':'middle','font-size':f,'font-weight':700,fill:o.lc||col});});}
+  return P;}
+function sineSrc(p,x,y,r,col){E('circle',{cx:x,cy:y,r,fill:'#fff',stroke:col||C.ink,'stroke-width':2.6},p);
+  Pth(p,`M${x-r*.55},${y} q${r*.275},${-r*.7} ${r*.55},0 t${r*.55},0`,{'stroke-width':2.6,stroke:col||C.ink});}
+function battery(p,x,y,o={}){ // vertical, + on top
+  const col=o.col||C.ink;E('line',{x1:x-26,x2:x+26,y1:y-7,y2:y-7,stroke:col,'stroke-width':3.4},p);E('line',{x1:x-14,x2:x+14,y1:y+7,y2:y+7,stroke:col,'stroke-width':6},p);
+  if(o.adj){L(p,[[x-36,y+30],[x+34,y-32]],{'stroke-width':2,stroke:C.grey});arrowHead(p,x+38,y-36,-42,12,C.grey);} }
+function meter(p,x,y,txt,o={}){E('circle',{cx:x,cy:y,r:32,fill:o.fill||'#fff',stroke:o.col||C.ink,'stroke-width':2.8},p);
+  T(p,x,y+8,txt,{'text-anchor':'middle','font-size':22,'font-weight':700,fill:o.col||C.ink});}
+function node(p,x,y,col){E('circle',{cx:x,cy:y,r:6,fill:col||C.ink},p);}
+function gnd(p,x,y,col){const c=col||C.ink;[[22,0],[14,8],[6,16]].forEach(([w,dy])=>E('line',{x1:x-w,x2:x+w,y1:y+dy,y2:y+dy,stroke:c,'stroke-width':3},p));}
+
+/* ================= SLIDE 1 · cover chart ================= */
+(function(){const svg=document.getElementById('c1');
+  const o=chart(svg,{x:60,y:40,w:720,h:520,xmin:0,xmax:16,ymin:0,ymax:12.5,xticks:[],yticks:[],dark:true,xname:'V_CE',yname:'I_C',grid:false,fs:22});
+  const ibs=[20,40,60,80,100];
+  ibs.forEach((ib,i)=>{const last=i===ibs.length-1;
+    Pth(o.plot,fpath(v=>mA(IC(v,ib*1e-6)),0,14.5,160,o.sx,o.sy),{stroke:last?C.lime:`rgba(255,255,255,${.28+i*.12})`,'stroke-width':last?4:2.6,pathLength:1,class:'draw'+(last?' glow':''),style:`--d:${.4+i*.15}s`});
+    T(svg,o.sx(14.5)+14,o.sy(mA(IC(14.5,ib*1e-6)))+7,ib+' μA',{'font-size':19,fill:last?C.lime:C.ngrey,'font-weight':last?600:400,class:'fd',style:`--d:${1+i*.12}s`});});
+  // load line + Q
+  Pth(o.plot,`M${o.sx(0)},${o.sy(10)} L${o.sx(12)},${o.sy(0)}`,{stroke:'rgba(255,255,255,.35)','stroke-width':2,'stroke-dasharray':'8 8',class:'fd',style:'--d:1.3s'});
+  const vq=solveQ(40e-6,12,1.2);E('circle',{cx:o.sx(vq),cy:o.sy((12-vq)/1.2),r:11,fill:C.lime,class:'pop glow',style:'--d:1.6s'},svg);
+  T(svg,o.sx(vq)+20,o.sy((12-vq)/1.2)-18,'Q',{'font-size':24,'font-weight':700,fill:C.lime,class:'fd',style:'--d:1.7s'});
+})();
+function solveQ(ib,vcc,rc){let a=0,b=vcc;for(let i=0;i<60;i++){const m=(a+b)/2;const f=mA(IC(m,ib))-(vcc-m)/rc;if(f>0)b=m;else a=m;}return (a+b)/2;}
+
+/* ================= SLIDE 2 · control picture + roadmap ================= */
+(function(){const svg=document.getElementById('c2');
+  E('rect',{x:0,y:0,width:840,height:470,rx:24,fill:C.tg},svg);
+  const P=bjt(svg,430,240,{s:1.9,sw:3.4,labels:true,lf:26});
+  // collector current: thick lime band C→E (conventional)
+  const cx=P.C[0];
+  E('rect',{x:cx+44,y:52,width:34,height:376,rx:17,fill:C.lime,class:'fd',style:'--d:.9s'},svg);
+  arrowHead(svg,cx+61,420,90,0.1,C.lime);
+  E('polygon',{points:`${cx+38},392 ${cx+84},392 ${cx+61},440`,fill:C.lime,class:'fd',style:'--d:.9s'},svg);
+  T(svg,cx+100,190,'I_C ≈ 4 mA',{'font-size':30,'font-weight':700,class:'fd',style:'--d:1s'});
+  T(svg,cx+100,226,'large current',{'font-size':21,fill:C.grey,class:'fd',style:'--d:1s'});
+  // base current: thin violet arrow
+  const bx=P.B[0],by=P.B[1];
+  L(svg,[[40,by],[bx-14,by]],{stroke:C.violet,'stroke-width':4,class:'draw',pathLength:1,style:'--d:.4s'});
+  arrowHead(svg,bx-8,by,0,16,C.violet);
+  T(svg,40,by-26,'I_B = 40 μA',{'font-size':28,'font-weight':700,fill:C.violet});
+  T(svg,40,by+44,'tiny control',{'font-size':21,fill:C.grey});
+  // ×100 badge
+  E('rect',{x:cx+96,y:290,width:118,height:52,rx:26,fill:C.ink,class:'pop',style:'--d:1.3s'},svg);
+  T(svg,cx+155,325,'× 100',{'font-size':24,'font-weight':700,fill:'#fff','text-anchor':'middle',class:'fd',style:'--d:1.4s'});
+  // roadmap
+  const items=['Structure','Types','Connection schemes','Operating modes','CE static characteristics'];
+  const r=document.getElementById('road');
+  items.forEach((t,i)=>{const last=i===4;
+    r.appendChild(H(`<div style="display:flex;align-items:center;gap:14px;flex:${last?1.5:1}"><span class="chip ${last?'l':'i'}" style="height:44px;font-size:21px;padding:0 16px">0${i+1}</span><span style="font-size:24px;font-weight:${last?700:500};white-space:nowrap">${t}</span>${last?'':'<span style="flex:1;height:2px;background:#DADAD6;margin:0 18px 0 6px;min-width:24px"></span>'}</div>`));});
+})();
+
+/* ================= SLIDE 3 · cross-section ================= */
+(function(){const svg=document.getElementById('c3');
+  const y0=150,h=250,xE=[30,330],xB=[330,410],xC=[410,1010];
+  const reg=(x,fill)=>E('rect',{x:x[0],y:y0,width:x[1]-x[0],height:h,fill},svg);
+  reg(xE,C.tv);reg(xB,C.tl);reg(xC,C.tt);
+  // depletion layers
+  const pat=E('pattern',{id:'hatch',width:10,height:10,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},E('defs',{},svg));
+  E('rect',{width:10,height:10,fill:'#fff'},pat);E('line',{x1:0,y1:0,x2:0,y2:10,stroke:'#C9C9C4','stroke-width':4},pat);
+  E('rect',{x:322,y:y0,width:18,height:h,fill:'url(#hatch)'},svg);
+  E('rect',{x:402,y:y0,width:46,height:h,fill:'url(#hatch)'},svg);
+  // carriers
+  let k=0;const dots=(x,step,col,r,hollow,off)=>{for(let yy=y0+step/2;yy<y0+h;yy+=step)for(let xx=x[0]+step/2+(off||0);xx<x[1]-4;xx+=step){
+      E('circle',{cx:xx,cy:yy,r,fill:hollow?'none':col,stroke:hollow?col:'none','stroke-width':2.4,class:'mdot',style:`--k:${(k++)%60}`},svg);}};
+  dots([30,318],18,C.violet,4.2);dots([340,402],26,C.ink,5,true);dots([452,1010],40,C.teal,4.6);
+  E('rect',{x:30,y:y0,width:980,height:h,fill:'none',stroke:C.ink,'stroke-width':3},svg);
+  // contacts & leads
+  const pad=(x1,x2,lab,col)=>{E('rect',{x:x1,y:y0-22,width:x2-x1,height:22,fill:C.ink},svg);const xm=(x1+x2)/2;
+    L(svg,[[xm,y0-22],[xm,52]],{'stroke-width':3});E('circle',{cx:xm,cy:30,r:24,fill:col||C.ink},svg);
+    T(svg,xm,38,lab,{'text-anchor':'middle','font-size':24,'font-weight':700,fill:col===C.lime?C.ink:'#fff'});};
+  pad(130,230,'E',C.violet);pad(344,396,'B',C.lime);pad(660,760,'C',C.teal);
+  // junction tags
+  const tag=(x,lab,anchor)=>{const w=72;const xx=anchor==='end'?x-w-8:x+8;E('rect',{x:xx,y:y0+h+16,width:w,height:34,rx:17,fill:C.ink},svg);
+    T(svg,xx+w/2,y0+h+40,lab,{'text-anchor':'middle','font-size':18,'font-weight':600,fill:'#fff'});L(svg,[[x,y0+h],[x,y0+h+16]],{'stroke-width':2});};
+  tag(331,'EBJ','end');tag(425,'CBJ','start');
+  // names
+  T(svg,180,y0+h+104,'Emitter · n⁺',{'text-anchor':'middle','font-size':26,'font-weight':700});
+  T(svg,180,y0+h+136,'injects electrons',{'text-anchor':'middle','font-size':20,fill:C.grey});
+  T(svg,370,y0+h+104,'Base · p',{'text-anchor':'middle','font-size':26,'font-weight':700});
+  T(svg,370,y0+h+136,'very thin',{'text-anchor':'middle','font-size':20,fill:C.grey});
+  T(svg,710,y0+h+104,'Collector · n',{'text-anchor':'middle','font-size':26,'font-weight':700});
+  T(svg,710,y0+h+136,'collects carriers, widest',{'text-anchor':'middle','font-size':20,fill:C.grey});
+  // legend
+  const lg=[[C.violet,'free electrons (dense)',false],[C.ink,'holes',true],[C.teal,'free electrons',false]];
+  E('circle',{cx:470,cy:y0+h+210,r:0},svg);
+  // depletion legend
+  E('rect',{x:30,y:y0+h+176,width:26,height:22,fill:'url(#hatch)',stroke:'#C9C9C4'},svg);T(svg,66,y0+h+194,'depletion layers (space charge)',{'font-size':19,fill:C.grey});
+  E('circle',{cx:440,cy:y0+h+187,r:6,fill:'none',stroke:C.ink,'stroke-width':2.4},svg);T(svg,454,y0+h+194,'hole',{'font-size':19,fill:C.grey});
+  E('circle',{cx:530,cy:y0+h+187,r:5,fill:C.violet},svg);T(svg,544,y0+h+194,'free electron',{'font-size':19,fill:C.grey});
+  // right column: doping (log scale)
+  const rows=[['Emitter','n⁺','10¹⁹ cm⁻³',1,C.violet,'Heavily doped: a rich source of carriers'],
+              ['Base','p','10¹⁷ cm⁻³',.66,C.lime,'Thin (≲ 1 μm) and lightly doped: few recombinations'],
+              ['Collector','n','10¹⁵ cm⁻³',.33,C.teal,'Moderately doped, largest area: dissipates heat']];
+  const dp=document.getElementById('dop');
+  dp.appendChild(H(`<p class="rv" style="--i:2;font-size:20px;font-weight:600;letter-spacing:.1em;color:var(--grey);text-transform:uppercase;margin-bottom:16px">Doping level · log scale</p>`));
+  rows.forEach((r,i)=>dp.appendChild(H(`<div class="rv" style="--i:${i+3};margin-bottom:26px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">${r[0]} <span style="color:var(--grey);font-weight:500">· ${r[1]}</span></span><span style="font-size:22px;font-weight:600">${r[2]}</span></div>
+    <div style="height:16px;border-radius:8px;background:var(--t-grey);margin:10px 0 8px;overflow:hidden"><div style="width:${r[3]*100}%;height:100%;border-radius:8px;background:${r[4]}"></div></div>
+    <p style="font-size:20px;color:var(--grey);line-height:1.35">${r[5]}</p></div>`)));
+})();
+
+/* ================= SLIDE 4 · NPN vs PNP ================= */
+(function(){const host=document.getElementById('types');
+  const mk=(left,pnp)=>{
+    const name=pnp?'PNP':'NPN';const L1=pnp?'P':'N',L2=pnp?'N':'P';
+    const cA=pnp?C.tl:C.tv,cB=pnp?C.tv:C.tl;
+    const el=H(`<div class="abs" style="left:${left}px;top:268px;width:800px">
+      <div class="rv" style="--i:2;display:flex;align-items:baseline;gap:16px"><span style="font-size:52px;font-weight:800;letter-spacing:-.03em">${name}</span><span style="font-size:22px;color:var(--grey)">${pnp?'p-n-p layers':'n-p-n layers'}</span></div>
+      <div class="rv" style="--i:3;display:flex;height:66px;border-radius:16px;overflow:hidden;margin-top:14px;font-size:26px;font-weight:700">
+        <div style="flex:3;background:${cA};display:flex;align-items:center;justify-content:center;gap:10px">${L1}<span style="font-size:18px;font-weight:500;color:var(--grey)">emitter</span></div>
+        <div style="flex:1.3;background:${cB};display:flex;align-items:center;justify-content:center;gap:8px;border-left:3px solid #fff;border-right:3px solid #fff">${L2}<span style="font-size:18px;font-weight:500;color:var(--grey)">base</span></div>
+        <div style="flex:4;background:${cA};display:flex;align-items:center;justify-content:center;gap:10px">${L1}<span style="font-size:18px;font-weight:500;color:var(--grey)">collector</span></div>
+      </div></div>`);
+    host.appendChild(el);
+    const svg=E('svg',{width:330,height:400,viewBox:'0 0 330 400',class:'abs rv',style:`--i:4;left:${left}px;top:440px`});host.appendChild(svg);
+    E('rect',{x:0,y:0,width:330,height:400,rx:22,fill:C.tg},svg);
+    const P=bjt(svg,170,200,{s:1.45,pnp,labels:true,lf:24});
+    const ac=pnp?C.teal:C.violet;
+    // currents (conventional)
+    const cur=(x1,y1,x2,y2,lab,lx,ly)=>{L(svg,[[x1,y1],[x2,y2]],{stroke:ac,'stroke-width':4});const ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;arrowHead(svg,x2,y2,ang,14,ac);T(svg,lx,ly,lab,{'font-size':22,'font-weight':700,fill:ac});};
+    const Cx=P.C[0]+26,Ey=P.E[1];
+    if(!pnp){cur(22,170,62,170,'I_B',18,150);cur(Cx,52,Cx,92,'I_C',Cx+12,72);cur(Cx,312,Cx,352,'I_E',Cx+12,342);}
+    else{cur(62,170,22,170,'I_B',18,150);cur(Cx,92,Cx,52,'I_C',Cx+12,72);cur(Cx,352,Cx,312,'I_E',Cx+12,342);}
+    const rows=pnp?[['Majority carriers','holes'],['Bias (active mode)','V<sub>BE</sub> &lt; 0, V<sub>CE</sub> &lt; 0'],['Emitter arrow','points in: “Pointing iN Proudly”'],['Currents','I<sub>E</sub> flows in, I<sub>B</sub>, I<sub>C</sub> flow out']]
+                  :[['Majority carriers','electrons'],['Bias (active mode)','V<sub>BE</sub> &gt; 0, V<sub>CE</sub> &gt; 0'],['Emitter arrow','points out: “Not Pointing iN”'],['Currents','I<sub>B</sub>, I<sub>C</sub> flow in, I<sub>E</sub> flows out']];
+    const list=H(`<div class="abs" style="left:${left+370}px;top:448px;width:430px"></div>`);
+    rows.forEach((r,i)=>list.appendChild(H(`<div class="rv" style="--i:${5+i};padding:14px 0;border-top:${i?'1px solid var(--line)':'none'}"><p style="font-size:19px;color:var(--grey);font-weight:500">${r[0]}</p><p style="font-size:24px;font-weight:600;line-height:1.35">${r[1]}</p></div>`)));
+    host.appendChild(list);};
+  mk(96,false);mk(1024,true);
+})();
+
+/* ================= SLIDE 5 · carrier flow ================= */
+(function(){const svg=document.getElementById('c5');
+  const y0=70,h=280;const xE=[40,400],xB=[400,500],xC=[500,940];
+  E('rect',{x:xE[0],y:y0,width:xE[1]-xE[0],height:h,fill:'rgba(115,102,234,.16)',rx:0},svg);
+  E('rect',{x:xB[0],y:y0,width:xB[1]-xB[0],height:h,fill:'rgba(215,235,86,.14)'},svg);
+  E('rect',{x:xC[0],y:y0,width:xC[1]-xC[0],height:h,fill:'rgba(59,179,175,.16)'},svg);
+  E('rect',{x:40,y:y0,width:900,height:h,fill:'none',stroke:'rgba(255,255,255,.35)','stroke-width':2},svg);
+  [[220,'EMITTER  n⁺',C.violet],[450,'BASE  p',C.lime],[720,'COLLECTOR  n',C.teal]].forEach(([x,t,c])=>T(svg,x,y0-22,t,{'text-anchor':'middle','font-size':20,'font-weight':600,fill:c,'letter-spacing':'2'}));
+  // electrons
+  const paths=[];
+  for(let i=0;i<26;i++){const y=y0+28+((i*37)%(h-56));paths.push(`M30 ${y} C 300 ${y}, 520 ${y+((i%3)-1)*14}, 960 ${y+((i%3)-1)*14}`);}
+  const escape=`M30 ${y0+150} C 300 ${y0+150}, 440 ${y0+170}, 450 ${y0+h+70}`;
+  paths.forEach((d,i)=>{const c=E('circle',{r:7,fill:C.lime,class:'el',style:`offset-path:path('${d}');--dur:${2.6+(i%5)*.25}s;--del:${-(i*0.37)}s`},svg);});
+  [0,1].forEach(j=>E('circle',{r:7.5,fill:C.violet,class:'el',style:`offset-path:path('${escape}');--dur:3.2s;--del:${-j*1.6}s`},svg));
+  // terminals (conventional current arrows)
+  const tw=(pts,col)=>L(svg,pts,{stroke:col,'stroke-width':4});
+  tw([[40,y0+h/2],[0,y0+h/2]],'#fff');T(svg,0,y0+h/2-18,'E',{'font-size':24,'font-weight':700,fill:'#fff'});
+  tw([[940,y0+h/2],[980,y0+h/2]],'#fff');T(svg,980,y0+h/2-18,'C',{'font-size':24,'font-weight':700,fill:'#fff','text-anchor':'end'});
+  tw([[450,y0+h],[450,y0+h+70]],'#fff');T(svg,470,y0+h+64,'B',{'font-size':24,'font-weight':700,fill:'#fff'});
+  // labels
+  T(svg,70,y0+h+48,'electron flow  →',{'font-size':20,fill:C.ngrey});
+  T(svg,560,y0+h+48,'recombination in base ≈ 1 %',{'font-size':20,fill:C.violet});
+  T(svg,40,y0+h+92,'Conventional currents flow the opposite way: I_C into C, I_E out of E.',{'font-size':19,fill:C.ngrey});
+  // dot matrix
+  const m=document.getElementById('c5m');let k=0;
+  for(let r=0;r<10;r++)for(let c=0;c<10;c++){const last=(r===9&&c===9);
+    E('circle',{cx:21+c*42,cy:21+r*42,r:15,fill:last?C.violet:C.lime,class:'mdot',style:`--k:${k++}`},m);}
+})();
+
+/* ================= SLIDE 6 · schemes ================= */
+(function(){const host=document.getElementById('schemes');
+  const cols=[400,884,1368],W=456;
+  host.appendChild(H(`<div class="abs rv" style="--i:2;left:96px;top:262px;width:280px">
+    <p style="font-size:21px;color:var(--grey);line-height:1.45;margin-bottom:20px">The scheme is named after the electrode <b style="color:var(--ink)">common</b> to input and output.</p>
+    <p class="lbl" style="margin-bottom:10px"><span style="width:30px;height:6px;border-radius:3px;background:var(--lime)"></span>common electrode</p>
+    <p class="lbl" style="margin-bottom:10px"><span style="width:30px;height:4px;background:var(--violet)"></span>input</p>
+    <p class="lbl"><span style="width:30px;height:4px;background:var(--teal)"></span>output</p></div>`));
+  const names=[['Common Base','CB'],['Common Emitter','CE'],['Common Collector','CC']];
+  const svgs=[];
+  names.forEach((n,i)=>{const ce=i===1;
+    host.appendChild(H(`<div class="abs rv" style="--i:${2+i};left:${cols[i]}px;top:252px;width:${W}px;height:360px;border-radius:22px;background:${ce?'#fff':'var(--t-grey)'};border:${ce?'3px solid var(--lime)':'3px solid transparent'};box-shadow:${ce?'0 0 0 6px var(--t-lime)':'none'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 24px 0"><span style="font-size:26px;font-weight:700">${n[0]}</span><span class="chip ${ce?'l':'i'}">${n[1]}</span></div></div>`));
+    const s=E('svg',{width:W,height:290,viewBox:`0 0 ${W} 290`,class:'abs rv',style:`--i:${2+i};left:${cols[i]}px;top:316px`});host.appendChild(s);svgs.push(s);});
+  const rail=(s,x1,x2,y)=>{L(s,[[x1,y],[x2,y]],{stroke:C.lime,'stroke-width':8});gnd(s,(x1+x2)/2,y+8,C.ink);};
+  const term=(s,x,y,lab,col)=>{E('circle',{cx:x,cy:y,r:7,fill:'#fff',stroke:col,'stroke-width':3},s);T(s,x,y-16,lab,{'text-anchor':'middle','font-size':19,'font-weight':600,fill:col});};
+  // CB
+  {const s=svgs[0];const P=bjt(s,228,140,{m:[0,-1,-1,0],labels:true});
+    rail(s,40,416,262);L(s,[P.B,[P.B[0],262]],{stroke:C.lime,'stroke-width':5});
+    L(s,[P.E,[70,P.E[1]],[70,170]],{stroke:C.violet,'stroke-width':3});sineSrc(s,70,196,24,C.violet);L(s,[[70,220],[70,262]],{stroke:C.violet,'stroke-width':3});
+    L(s,[P.C,[400,P.C[1]]],{stroke:C.teal,'stroke-width':3});term(s,400,P.C[1],'out',C.teal);T(s,70,140,'in',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.violet});}
+  // CE
+  {const s=svgs[1];const P=bjt(s,220,140,{labels:true});
+    rail(s,40,416,262);L(s,[P.E,[P.E[0],262]],{stroke:C.lime,'stroke-width':5});
+    L(s,[P.B,[70,P.B[1]],[70,170]],{stroke:C.violet,'stroke-width':3});sineSrc(s,70,196,24,C.violet);L(s,[[70,220],[70,262]],{stroke:C.violet,'stroke-width':3});
+    L(s,[P.C,[P.C[0],40],[400,40]],{stroke:C.teal,'stroke-width':3});term(s,400,40,'out',C.teal);T(s,70,124,'in',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.violet});}
+  // CC
+  {const s=svgs[2];const P=bjt(s,200,130,{labels:true});
+    rail(s,40,416,248);L(s,[P.C,[P.C[0],30],[400,30],[400,248]],{stroke:C.lime,'stroke-width':5});T(s,330,22,'via V_CC',{'font-size':17,fill:C.grey,'text-anchor':'middle'});
+    L(s,[P.B,[70,P.B[1]],[70,170]],{stroke:C.violet,'stroke-width':3});sineSrc(s,70,196,24,C.violet);L(s,[[70,220],[70,248]],{stroke:C.violet,'stroke-width':3});
+    L(s,[P.E,[360,P.E[1]]],{stroke:C.teal,'stroke-width':3});term(s,360,P.E[1],'out',C.teal);
+    T(s,70,114,'in',{'text-anchor':'middle','font-size':19,'font-weight':600,fill:C.violet});}
+  // comparison table
+  const rows=[['Current gain','α ≈ 0.95–0.99',1,'β ≈ 50–300',3,'β + 1',3],
+    ['Voltage gain','high, 100–1000',3,'high, 100–1000',3,'≈ 1',1],
+    ['Power gain','medium',2,'highest',3,'medium',2],
+    ['Input resistance','low, 10–100 Ω',1,'medium, ≈ 1 kΩ',2,'high, ≥ 100 kΩ',3],
+    ['Output resistance','high, ≈ 1 MΩ',3,'medium, 10–50 kΩ',2,'low, 10–100 Ω',1],
+    ['Phase shift','0°',0,'180°',0,'0°',0]];
+  const meter=n=>n?`<span style="display:inline-flex;gap:5px;margin-left:auto">${[1,2,3].map(j=>`<span style="width:26px;height:12px;border-radius:6px;background:${j<=n?'var(--ink)':'#DADAD6'}"></span>`).join('')}</span>`:'';
+  rows.forEach((r,i)=>{const top=640+i*52;
+    host.appendChild(H(`<div class="abs rv" style="--i:${5+i};left:96px;top:${top}px;width:1728px;height:52px;border-top:1px solid var(--line);display:flex;align-items:center">
+      <span style="width:304px;font-size:22px;font-weight:600">${r[0]}</span>
+      ${[0,1,2].map(j=>`<span style="width:${W}px;margin-right:${j<2?28:0}px;display:flex;align-items:center;font-size:22px;padding:0 18px;height:100%;${j===1?'background:var(--t-lime);':''}${r[0]==='Phase shift'&&j===1?'font-weight:700;':''}">${r[1+j*2]}${meter(r[2+j*2])}</span>`).join('')}</div>`));});
+})();
+
+/* ================= SLIDE 7 · modes ================= */
+(function(){const host=document.getElementById('modes');
+  host.appendChild(H(`<div class="abs rv" style="--i:2;left:256px;top:268px;width:840px;display:flex;font-size:21px;font-weight:600;color:var(--grey)">
+    <span style="flex:1;text-align:center">CBJ reverse</span><span style="flex:1;text-align:center">CBJ forward</span></div>`));
+  host.appendChild(H(`<div class="abs rv" style="--i:2;left:96px;top:330px;width:140px;height:560px;display:flex;flex-direction:column;font-size:21px;font-weight:600;color:var(--grey)">
+    <span style="flex:1;display:flex;align-items:center">EBJ<br>forward</span><span style="flex:1;display:flex;align-items:center">EBJ<br>reverse</span></div>`));
+  const cells=[
+    [256,318,'var(--lime)','Active','amplifier','V<sub>BE</sub> ≈ 0.7 V, V<sub>CE</sub> &gt; V<sub>CE(sat)</sub>','I<sub>C</sub> = β·I<sub>B</sub>','l'],
+    [676,318,'var(--t-teal)','Saturation','closed switch','V<sub>CE(sat)</sub> ≈ 0.1–0.3 V','I<sub>C</sub> &lt; β·I<sub>B</sub>, set by the load','tc'],
+    [256,608,'var(--t-violet)','Cutoff','open switch','I<sub>B</sub> ≈ 0, V<sub>BE</sub> &lt; 0.5 V','I<sub>C</sub> ≈ I<sub>CEO</sub> ≈ 0','v'],
+    [676,608,'var(--t-grey)','Reverse active','rarely used','E and C swap roles','β<sub>R</sub> ≈ 0.1–5','g']];
+  cells.forEach((c,i)=>host.appendChild(H(`<div class="abs rv" style="--i:${3+i};left:${c[0]}px;top:${c[1]}px;width:400px;height:270px;border-radius:22px;background:${c[2]};padding:28px 30px">
+    <p style="font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.1">${c[3]}</p><span class="chip ${c[7]==='l'?'i':c[7]}" style="margin-top:12px;${c[7]==='l'?'':'background:#fff'}">${c[4]}</span>
+    <p style="font-size:23px;margin-top:18px;line-height:1.45">${c[5]}</p><p style="font-size:23px;font-weight:600;line-height:1.45">${c[6]}</p></div>`)));
+  // mini output chart with regions
+  const svg=document.getElementById('c7');
+  E('rect',{x:0,y:0,width:628,height:520,rx:22,fill:C.tg},svg);
+  const o=chart(svg,{x:80,y:50,w:500,h:380,xmin:0,xmax:16,ymin:0,ymax:13,xticks:[0,4,8,12,16],yticks:[0,4,8,12],xname:'V_CE, V',yname:'I_C, mA',fs:18,grid:false});
+  E('rect',{x:o.sx(0),y:o.y,width:o.sx(1.0)-o.sx(0),height:o.h,fill:'rgba(59,179,175,.35)'},o.plot);
+  E('rect',{x:o.sx(1.0),y:o.sy(12.5),width:o.sx(15.5)-o.sx(1.0),height:o.sy(0.35)-o.sy(12.5),fill:'rgba(215,235,86,.45)'},o.plot);
+  E('rect',{x:o.sx(0),y:o.sy(0.35),width:o.w,height:o.sy(0)-o.sy(0.35),fill:'rgba(115,102,234,.5)'},o.plot);
+  [20,40,60,80,100].forEach((ib,i)=>Pth(o.plot,fpath(v=>mA(IC(v,ib*1e-6)),0,15.5,120,o.sx,o.sy),{'stroke-width':2.4,pathLength:1,class:'draw',style:`--d:${.5+i*.1}s`}));
+  const tag=(x,y,t,bg,fg)=>{const w=t.length*11+28;E('rect',{x:x-w/2,y:y-20,width:w,height:34,rx:17,fill:bg},svg);T(svg,x,y+4,t,{'text-anchor':'middle','font-size':18,'font-weight':600,fill:fg||C.ink});};
+  tag(o.sx(9),o.sy(6.2)+6,'ACTIVE',C.ink,'#fff');tag(o.sx(1.9),o.y+14,'SATURATION',C.teal,'#fff');tag(o.sx(9),o.sy(0)-26,'CUTOFF',C.violet,'#fff');
+})();
+
+/* ================= SLIDE 8 · waveforms ================= */
+(function(){
+  const wave=(id,mode)=>{const svg=document.getElementById(id);
+    E('rect',{x:0,y:0,width:800,height:400,rx:22,fill:C.tg},svg);
+    const X0=150,X1=770;const tx=t=>X0+t*(X1-X0);
+    const lanes=[[30,170],[220,370]];
+    lanes.forEach(([a,b])=>{E('line',{x1:X0,x2:X1,y1:b,y2:b,stroke:'#C9C9C4','stroke-width':1.5},svg);});
+    if(mode==='sw'){
+      const sq=(t)=>((Math.floor(t*4))%2===0)?0:1;
+      let d='',d2='';for(let i=0;i<=400;i++){const t=i/400;const v=sq(t);const y=lanes[0][1]-v*110;const y2=lanes[1][1]-(1-v)*120-(v?0:0);const yo=v?lanes[1][1]-6:lanes[1][1]-120;
+        d+=(i?'L':'M')+tx(t).toFixed(1)+','+y;d2+=(i?'L':'M')+tx(t).toFixed(1)+','+yo;}
+      Pth(svg,d,{stroke:C.violet,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.4s'});
+      Pth(svg,d2,{stroke:C.ink,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.8s'});
+      T(svg,28,96,'V_in',{'font-size':24,'font-weight':700,fill:C.violet});T(svg,28,124,'0 / 5 V',{'font-size':18,fill:C.grey});
+      T(svg,28,290,'V_CE',{'font-size':24,'font-weight':700});T(svg,28,318,'output',{'font-size':18,fill:C.grey});
+      E('rect',{x:tx(0)+8,y:lanes[1][1]-162,width:150,height:30,rx:15,fill:C.violet},svg);T(svg,tx(0)+83,lanes[1][1]-141,'12 V · OFF',{'text-anchor':'middle','font-size':17,'font-weight':600,fill:'#fff'});
+      E('rect',{x:tx(.25)+8,y:lanes[1][1]-46,width:166,height:30,rx:15,fill:C.teal},svg);T(svg,tx(.25)+91,lanes[1][1]-25,'0.2 V · ON',{'text-anchor':'middle','font-size':17,'font-weight':600,fill:'#fff'});
+    } else {
+      let d='',d2='';for(let i=0;i<=300;i++){const t=i/300;const s=Math.sin(t*2*Math.PI*2);d+=(i?'L':'M')+tx(t).toFixed(1)+','+(100-s*14).toFixed(1);d2+=(i?'L':'M')+tx(t).toFixed(1)+','+(295+s*62).toFixed(1);}
+      E('line',{x1:X0,x2:X1,y1:100,y2:100,stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);
+      E('line',{x1:X0,x2:X1,y1:295,y2:295,stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);
+      Pth(svg,d,{stroke:C.violet,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.4s'});
+      Pth(svg,d2,{stroke:C.ink,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.8s'});
+      const tp=tx(.125);E('line',{x1:tp,x2:tp,y1:70,y2:372,stroke:C.lime,'stroke-width':3,'stroke-dasharray':'6 6',class:'fd',style:'--d:1.4s'},svg);
+      E('rect',{x:tp+12,y:186,width:240,height:34,rx:17,fill:C.ink,class:'fd',style:'--d:1.5s'},svg);T(svg,tp+132,209,'180° phase shift',{'text-anchor':'middle','font-size':18,'font-weight':600,fill:'#fff',class:'fd',style:'--d:1.5s'});
+      T(svg,28,96,'v_in',{'font-size':24,'font-weight':700,fill:C.violet});T(svg,28,124,'20 mV p-p',{'font-size':18,fill:C.grey});
+      T(svg,28,290,'v_out',{'font-size':24,'font-weight':700});T(svg,28,318,'2 V p-p',{'font-size':18,fill:C.grey});
+      E('rect',{x:600,y:22,width:160,height:34,rx:17,fill:C.lime},svg);T(svg,680,45,'A_v ≈ −100',{'text-anchor':'middle','font-size':18,'font-weight':700});
+    }
+    T(svg,X1,392,'t',{'font-size':18,fill:C.grey,'text-anchor':'end'});
+  };
+  wave('c8a','sw');wave('c8b','amp');
+})();
+
+/* ================= SLIDE 9 · measuring circuit ================= */
+(function(){const svg=document.getElementById('c9');
+  E('rect',{x:0,y:0,width:1000,height:660,rx:24,fill:C.tg},svg);
+  const yG=580;L(svg,[[90,yG],[900,yG]],{'stroke-width':3});gnd(svg,495,yG+6);
+  // base loop
+  L(svg,[[90,yG],[90,400]]);battery(svg,90,384,{});L(svg,[[90,368],[90,260],[150,260]]);
+  T(svg,40,390,'V_BB',{'font-size':22,'font-weight':700,'text-anchor':'end'});T(svg,30,390,'',{});
+  E('rect',{x:150,y:244,width:96,height:32,rx:4,fill:'#fff',stroke:C.ink,'stroke-width':3},svg);L(svg,[[198,214],[198,240]],{'stroke-width':2});arrowHead(svg,198,244,90,11);
+  T(svg,198,206,'R_B',{'font-size':22,'font-weight':700,'text-anchor':'middle'});
+  L(svg,[[246,260],[296,260]]);meter(svg,328,260,'μA',{col:C.violet});L(svg,[[360,260],[452,260]]);
+  T(svg,328,212,'I_B',{'font-size':22,'font-weight':700,'text-anchor':'middle',fill:C.violet});
+  node(svg,412,260);L(svg,[[412,260],[412,380]]);meter(svg,412,412,'V',{col:C.violet});L(svg,[[412,444],[412,yG]]);node(svg,412,yG);
+  T(svg,456,420,'V_BE',{'font-size':22,'font-weight':700,fill:C.violet});
+  // transistor
+  const P=bjt(svg,532,260,{labels:false});
+  T(svg,520,350,'',{});
+  L(svg,[P.E,[P.E[0],yG]]);node(svg,P.E[0],yG);
+  // collector loop
+  L(svg,[P.C,[P.C[0],150]]);meter(svg,P.C[0],118,'mA',{col:C.teal});L(svg,[[P.C[0],86],[P.C[0],60],[880,60],[880,280]]);
+  T(svg,P.C[0]-46,126,'I_C',{'font-size':22,'font-weight':700,'text-anchor':'end',fill:C.teal});
+  battery(svg,880,300,{adj:true});L(svg,[[880,316],[880,yG]]);T(svg,930,306,'V_CC',{'font-size':22,'font-weight':700});
+  node(svg,P.C[0],168);L(svg,[[P.C[0],168],[720,168],[720,380]]);meter(svg,720,412,'V',{col:C.teal});L(svg,[[720,444],[720,yG]]);node(svg,720,yG);
+  T(svg,762,420,'V_CE',{'font-size':22,'font-weight':700,fill:C.teal});
+  T(svg,40,636,'Input circuit sets I_B and V_BE; output circuit sets V_CE and reads I_C.',{'font-size':19,fill:C.grey});
+  // families
+  const fam=[['Input','I<sub>B</sub> = f(V<sub>BE</sub>)','V<sub>CE</sub> = const','in',C.violet],
+             ['Output','I<sub>C</sub> = f(V<sub>CE</sub>)','I<sub>B</sub> = const','out',C.lime],
+             ['Transfer','I<sub>C</sub> = f(I<sub>B</sub>)','V<sub>CE</sub> = const','tr',C.teal],
+             ['Feedback','V<sub>BE</sub> = f(V<sub>CE</sub>)','I<sub>B</sub> = const','fb',C.grey]];
+  const host=document.getElementById('fam');
+  fam.forEach((f,i)=>{const row=H(`<div class="rv" style="--i:${2+i};display:flex;align-items:center;gap:24px;padding:16px 0;border-top:${i?'1px solid var(--line)':'none'}">
+      <svg width="132" height="104" viewBox="0 0 132 104"></svg>
+      <div><p style="font-size:20px;color:var(--grey);font-weight:600;letter-spacing:.08em;text-transform:uppercase">${f[0]}</p>
+      <p style="font-size:32px;font-weight:700;line-height:1.25">${f[1]}</p><p style="font-size:22px;color:var(--grey)">at ${f[2]}</p></div></div>`);
+    host.appendChild(row);const s=row.querySelector('svg');
+    E('rect',{x:0,y:0,width:132,height:104,rx:16,fill:C.tg},s);L(s,[[18,88],[118,88]],{'stroke-width':2});L(s,[[18,88],[18,14]],{'stroke-width':2});
+    const fn={in:x=>88-70*Math.exp((x-1)*7),out:x=>88-60*(1-Math.exp(-x*12)),tr:x=>88-x*68,fb:x=>40+18*Math.exp(-x*14)}[f[3]];
+    let d='';for(let j=0;j<=50;j++){const x=j/50;d+=(j?'L':'M')+(18+x*96).toFixed(1)+','+Math.max(14,fn(x)).toFixed(1);}
+    Pth(s,d,{stroke:f[4]===C.lime?C.ink:f[4],'stroke-width':4});if(f[3]==='out'){let d2='';for(let j=0;j<=50;j++){const x=j/50;d2+=(j?'L':'M')+(18+x*96).toFixed(1)+','+(88-34*(1-Math.exp(-x*12))).toFixed(1);}Pth(s,d2,{stroke:'#9A9AA0','stroke-width':3});}
+  });
+})();
+
+/* ================= SLIDE 10 · input characteristics ================= */
+(function(){const svg=document.getElementById('c10');
+  const o=chart(svg,{x:110,y:40,w:880,h:560,xmin:0,xmax:0.8,ymin:0,ymax:200,xticks:[0,.1,.2,.3,.4,.5,.6,.7,.8],yticks:[0,50,100,150,200],xfmt:v=>v.toFixed(1),xname:'V_BE, V',yname:'I_B, μA',fs:20});
+  // threshold band
+  E('rect',{x:o.sx(.55),y:o.y,width:o.sx(.65)-o.sx(.55),height:o.h,fill:C.tg,class:'fd',style:'--d:.2s'},o.plot);
+  const f0=v=>IB(v,0)*1e6,f5=v=>IB(v,5)*1e6;
+  Pth(o.plot,fpath(f0,0,.8,300,o.sx,o.sy),{stroke:C.violet,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.4s'});
+  Pth(o.plot,fpath(f5,0,.8,300,o.sx,o.sy),{stroke:C.ink,'stroke-width':4,pathLength:1,class:'draw',style:'--d:.7s'});
+  // labels
+  const vl0=VBE(170e-6,0),vl5=VBE(170e-6,5);
+  T(svg,o.sx(vl0)-14,o.sy(170),'V_CE = 0',{'text-anchor':'end','font-size':22,'font-weight':700,fill:C.violet,class:'fd',style:'--d:1.2s'});
+  T(svg,o.sx(vl5)+16,o.sy(170)+30,'V_CE ≥ 5 V',{'font-size':22,'font-weight':700,class:'fd',style:'--d:1.3s'});
+  // shift arrow
+  const ys=o.sy(120);const xa=o.sx(VBE(120e-6,0)),xb=o.sx(VBE(120e-6,5));
+  L(svg,[[xa+8,ys],[xb-12,ys]],{stroke:C.grey,'stroke-width':2.5,class:'fd',style:'--d:1.5s'});arrowHead(svg,xb-6,ys,0,11,C.grey);
+  // threshold label
+  T(svg,o.sx(.55)-14,o.sy(60),'≈ 0.6 V',{'text-anchor':'end','font-size':22,'font-weight':700,fill:C.grey});
+  T(svg,o.sx(.55)-14,o.sy(60)+26,'junction opens',{'text-anchor':'end','font-size':18,fill:C.grey});
+  // h11e triangle around Q (40 µA)
+  const i1=25e-6,i2=60e-6,v1=VBE(i1,5),v2=VBE(i2,5);
+  const tri=`M${o.sx(v1)},${o.sy(i1*1e6)} L${o.sx(v2)},${o.sy(i1*1e6)} L${o.sx(v2)},${o.sy(i2*1e6)} Z`;
+  E('path',{d:tri,fill:'rgba(215,235,86,.55)',stroke:C.ink,'stroke-width':2,class:'fd',style:'--d:1.7s'},svg);
+  const qv=VBE(40e-6,5);E('circle',{cx:o.sx(qv),cy:o.sy(40),r:9,fill:C.ink,stroke:'#fff','stroke-width':3,class:'pop',style:'--d:1.9s'},svg);
+  T(svg,o.sx(qv)-16,o.sy(40)+6,'Q',{'text-anchor':'end','font-size':22,'font-weight':700,class:'fd',style:'--d:1.9s'});
+  T(svg,(o.sx(v1)+o.sx(v2))/2,o.sy(i1*1e6)+30,'ΔV_BE',{'text-anchor':'middle','font-size':19,'font-weight':600,class:'fd',style:'--d:1.9s'});
+  T(svg,o.sx(v2)+12,o.sy(42),'ΔI_B',{'font-size':19,'font-weight':600,class:'fd',style:'--d:1.9s'});
+  // notes
+  const h11=M.nVT/40e-6;
+  const n=document.getElementById('in-notes');
+  [[`<span class="dot" style="background:var(--ink)"></span><span>Exponential, like a diode</span>`,`The emitter junction is a forward-biased p-n junction: almost no current below ≈ 0.5 V, then a steep rise.`],
+   [`<span class="dot" style="background:var(--violet)"></span><span>Shift with V<sub>CE</sub></span>`,`At V<sub>CE</sub> = 0 both junctions conduct, so I<sub>B</sub> is larger. Once V<sub>CE</sub> ≥ 1 V the curves move right and nearly merge (base-width modulation).`]]
+   .forEach((r,i)=>n.appendChild(H(`<div class="rv" style="--i:${3+i};padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--line)"><p class="lbl" style="font-size:26px;font-weight:700;margin-bottom:10px">${r[0]}</p><p style="font-size:22px;line-height:1.45;color:#3A3A40">${r[1]}</p></div>`)));
+  n.appendChild(H(`<div class="rv" style="--i:5;background:var(--lime);border-radius:22px;padding:26px 30px">
+    <p style="font-size:22px;font-weight:600">Input resistance at Q</p>
+    <p style="font-size:24px;margin-top:4px">h<sub>11e</sub> = ΔV<sub>BE</sub> / ΔI<sub>B</sub></p>
+    <p style="font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.1">≈ <span data-count="${(h11/1000).toFixed(1)}" data-dec="1">${(h11/1000).toFixed(1)}</span><span style="font-size:36px;font-weight:600"> kΩ</span></p></div>`));
+})();
+
+/* ================= SLIDE 11 · output characteristics (night) ================= */
+(function(){const svg=document.getElementById('c11');
+  const o=chart(svg,{x:110,y:30,w:1000,h:590,xmin:0,xmax:18,ymin:0,ymax:14,xticks:[0,2,4,6,8,10,12,14,16,18],yticks:[0,2,4,6,8,10,12,14],xname:'V_CE, V',yname:'I_C, mA',dark:true,fs:20});
+  // regions
+  const sat=1.1,cut=.32,bd=15.5;
+  E('rect',{x:o.sx(0),y:o.y-30,width:o.sx(sat)-o.sx(0),height:o.h+30,fill:'rgba(59,179,175,.22)',class:'fd',style:'--d:1.6s'},o.plot);
+  E('rect',{x:o.sx(sat),y:o.sy(cut),width:o.sx(bd)-o.sx(sat),height:o.sy(0)-o.sy(cut),fill:'rgba(115,102,234,.45)',class:'fd',style:'--d:1.7s'},o.plot);
+  const pat=E('pattern',{id:'hatchN',width:12,height:12,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},E('defs',{},svg));
+  E('line',{x1:0,y1:0,x2:0,y2:12,stroke:'rgba(255,255,255,.14)','stroke-width':5},pat);
+  E('rect',{x:o.sx(bd),y:o.y-30,width:o.sx(18)-o.sx(bd)+30,height:o.h+30,fill:'url(#hatchN)',class:'fd',style:'--d:1.8s'},o.plot);
+  const ibs=[0,20,40,60,80,100];
+  ibs.forEach((ib,i)=>{const top=i===ibs.length-1;const col=top?C.lime:`rgba(255,255,255,${.45+i*.09})`;
+    Pth(o.plot,fpath(v=>mA(IC(v,ib*1e-6)),0,17.6,260,o.sx,o.sy),{stroke:col,'stroke-width':top?4.5:3,pathLength:1,class:'draw'+(top?' glow':''),style:`--d:${.35+i*.13}s`});
+    const yv=mA(IC(13.5,ib*1e-6));
+    T(svg,o.sx(13.5),o.sy(yv)-12,(ib===0?'I_B = 0':ib+' μA'),{'text-anchor':'middle','font-size':19,'font-weight':top?700:500,fill:top?C.lime:'#E6E6EA',class:'fd',style:`--d:${1+i*.1}s`});});
+  // region labels
+  const pill=(x,y,t,bg,fg)=>{const w=t.length*11.5+30;E('rect',{x:x-w/2,y:y-21,width:w,height:36,rx:18,fill:bg,class:'fd',style:'--d:2s'},svg);T(svg,x,y+4,t,{'text-anchor':'middle','font-size':18,'font-weight':700,fill:fg,class:'fd',style:'--d:2s'});};
+  pill(o.sx(sat/2)+68,o.y+18,'SATURATION',C.teal,'#fff');
+  pill(o.sx(7.4),o.sy(0)-44,'CUTOFF  (I_B = 0)',C.violet,'#fff');
+  pill(o.sx(16.8),o.y+18,'BREAKDOWN','#2A2A30','#fff');
+  pill(o.sx(6.2),o.sy(12.4),'ACTIVE REGION',C.lime,C.ink);
+  // spacing annotation
+  const xA=o.sx(9),y60=o.sy(mA(IC(9,60e-6))),y80=o.sy(mA(IC(9,80e-6)));
+  L(svg,[[xA,y60],[xA,y80]],{stroke:'#fff','stroke-width':2});arrowHead(svg,xA,y80,-90,10,'#fff');arrowHead(svg,xA,y60,90,10,'#fff');
+  T(svg,xA+12,(y60+y80)/2+7,'ΔI_C ≈ 2 mA',{'font-size':18,fill:'#fff','font-weight':600});
+  // notes
+  const n=document.getElementById('out-notes');
+  const items=[[C.teal,'Saturation','V<sub>CE</sub> &lt; ≈ 0.3 V: both junctions forward, I<sub>C</sub> no longer follows I<sub>B</sub>.'],
+    [C.lime,'Active','Nearly flat lines: I<sub>C</sub> ≈ β·I<sub>B</sub>, set by the base current, not by V<sub>CE</sub>.'],
+    [C.violet,'Cutoff','I<sub>B</sub> = 0: only the leakage I<sub>CEO</sub> flows.'],
+    ['#55555C','Breakdown','At high V<sub>CE</sub> avalanche multiplication makes I<sub>C</sub> run away.']];
+  items.forEach((r,i)=>n.appendChild(H(`<div class="rv" style="--i:${3+i};padding:16px 0;border-top:${i?'1px solid var(--nline)':'none'}"><p class="lbl" style="font-size:25px;font-weight:700"><span class="dot" style="background:${r[0]};width:14px;height:14px"></span>${r[1]}</p><p style="font-size:20px;line-height:1.42;color:#C9C9CF;margin-top:4px">${r[2]}</p></div>`)));
+  n.appendChild(H(`<div class="rv ncard" style="--i:7;margin-top:14px;padding:20px 24px"><p style="font-size:20px;color:var(--ngrey)">Slope in active region (Early effect)</p><p style="font-size:30px;font-weight:700;margin-top:2px">h<sub>22e</sub> ≈ <span class="lime">50 μS</span></p></div>`));
+})();
+
+/* ================= SLIDE 12 · load line ================= */
+(function(){const svg=document.getElementById('c12');
+  const VCC=12,RC=1.2;
+  const o=chart(svg,{x:270,y:40,w:780,h:440,xmin:0,xmax:14,ymin:0,ymax:12,xticks:[0,2,4,6,8,10,12,14],yticks:[0,2,4,6,8,10,12],xname:'V_CE, V',yname:'I_C, mA',fs:19,xnameDy:-16});
+  [20,40,60,80,100].forEach((ib,i)=>{Pth(o.plot,fpath(v=>mA(IC(v,ib*1e-6)),0,14,200,o.sx,o.sy),{stroke:i===1?C.ink:'#B9B9B4','stroke-width':i===1?3.2:2.4,pathLength:1,class:'draw',style:`--d:${.3+i*.08}s`});
+    const yv=mA(IC(13.2,ib*1e-6));if(yv<11.6)T(svg,o.sx(14)+10,o.sy(yv)+6,ib+' μA',{'font-size':17,fill:i===1?C.ink:C.grey,'font-weight':i===1?700:400});});
+  // load line
+  Pth(svg,`M${o.sx(0)},${o.sy(VCC/RC)} L${o.sx(VCC)},${o.sy(0)}`,{stroke:C.lime,'stroke-width':7,pathLength:1,class:'draw',style:'--d:.9s'});
+  T(svg,o.sx(0)+16,o.sy(VCC/RC)-14,'V_CC / R_C = 10 mA',{'font-size':18,'font-weight':600});
+  T(svg,o.sx(VCC),o.sy(0)+56,'V_CC = 12 V',{'font-size':18,'font-weight':700,'text-anchor':'middle'});
+  const pts=[20,40,60].map(ib=>{const v=solveQ(ib*1e-6,VCC,RC);return {ib,v,i:(VCC-v)/RC};});
+  const [B,Q,A]=pts;
+  // projections + waveforms
+  const tAx=o.sy(0)+30;const T0=o.sx(0)-30;
+  // V_CE wave (below, time downward)
+  const wv=[];for(let k=0;k<=120;k++){const t=k/120;const s=Math.sin(t*2*Math.PI*1.5);const v=Q.v-s*(Q.v-A.v);wv.push([o.sx(v),tAx+t*230]);}
+  L(svg,wv,{stroke:C.teal,'stroke-width':4,pathLength:1,class:'draw',style:'--d:1.6s'});
+  // I_C wave (left, time leftward)
+  const wi=[];for(let k=0;k<=120;k++){const t=k/120;const s=Math.sin(t*2*Math.PI*1.5);const i=Q.i+s*(A.i-Q.i);wi.push([T0-t*200,o.sy(i)]);}
+  L(svg,wi,{stroke:C.violet,'stroke-width':4,pathLength:1,class:'draw',style:'--d:1.6s'});
+  [A,Q,B].forEach(p=>{E('line',{x1:o.sx(p.v),x2:o.sx(p.v),y1:o.sy(p.i),y2:tAx+230,stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);
+    E('line',{x1:T0-200,x2:o.sx(p.v),y1:o.sy(p.i),y2:o.sy(p.i),stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);});
+  [[A,'A'],[B,'B']].forEach(([p,l])=>{E('circle',{cx:o.sx(p.v),cy:o.sy(p.i),r:8,fill:'#fff',stroke:C.ink,'stroke-width':3,class:'pop',style:'--d:1.3s'},svg);T(svg,o.sx(p.v)+14,o.sy(p.i)-12,l,{'font-size':21,'font-weight':700});});
+  E('circle',{cx:o.sx(Q.v),cy:o.sy(Q.i),r:12,fill:C.ink,stroke:C.lime,'stroke-width':4,class:'pop',style:'--d:1.2s'},svg);
+  T(svg,o.sx(Q.v)+18,o.sy(Q.i)-14,'Q',{'font-size':26,'font-weight':800});
+  T(svg,o.sx(A.v)-8,tAx+262,'v_CE(t)',{'font-size':20,'font-weight':700,fill:C.teal,'text-anchor':'end'});
+  T(svg,T0-200,o.sy(A.i)-20,'i_C(t)',{'font-size':20,'font-weight':700,fill:C.violet});
+  T(svg,o.sx(13.6),tAx+200,'t ↓',{'font-size':18,fill:C.grey,'text-anchor':'end'});
+  T(svg,T0-196,o.sy(B.i)+34,'← t',{'font-size':18,fill:C.grey});
+  // notes
+  const n=document.getElementById('ll-notes');
+  n.appendChild(H(`<p class="rv" style="--i:2;font-size:22px;color:var(--grey);font-weight:500">Load line (Kirchhoff, output loop)</p>`));
+  n.appendChild(H(`<p class="rv" style="--i:2;font-size:40px;font-weight:700;letter-spacing:-.02em;margin:2px 0 18px">V<sub>CE</sub> = V<sub>CC</sub> − I<sub>C</sub>R<sub>C</sub></p>`));
+  const kv=[['V<sub>CC</sub> / R<sub>C</sub>','12 V / 1.2 kΩ'],['Q: I<sub>B</sub>',`40 μA`],['Q: I<sub>C</sub>',`${Q.i.toFixed(2)} mA`],['Q: V<sub>CE</sub>',`${Q.v.toFixed(2)} V`],['Input swing ΔI<sub>B</sub>','± 20 μA'],['Output swing ΔV<sub>CE</sub>',`≈ ± ${((B.v-A.v)/2).toFixed(1)} V`]];
+  kv.forEach((r,i)=>n.appendChild(H(`<div class="rv" style="--i:${3+i};display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)"><span style="font-size:22px">${r[0]}</span><span style="font-size:${i===5?30:26}px;font-weight:700;${i===5?'color:#1E7C79':''}">${r[1]}</span></div>`)));
+  n.appendChild(H(`<div class="rv inkcard" style="--i:9;margin-top:22px;font-size:22px">I<sub>C</sub> goes <span class="k">up</span>, V<sub>CE</sub> goes <span class="k">down</span>: the CE stage inverts the signal (180°).</div>`));
+})();
+
+/* ================= SLIDE 13 · transfer ================= */
+(function(){const svg=document.getElementById('c13');
+  const o=chart(svg,{x:110,y:40,w:820,h:560,xmin:0,xmax:100,ymin:0,ymax:12,xticks:[0,20,40,60,80,100],yticks:[0,2,4,6,8,10,12],xname:'I_B, μA',yname:'I_C, mA',fs:20});
+  const f=ib=>mA(IC(5,ib*1e-6));
+  E('path',{d:fpath(f,0,100,100,o.sx,o.sy)+`L${o.sx(100)},${o.sy(0)} L${o.sx(0)},${o.sy(0)} Z`,fill:'rgba(59,179,175,.12)',class:'fd',style:'--d:1s'},o.plot);
+  Pth(o.plot,fpath(f,0,100,100,o.sx,o.sy),{stroke:C.teal,'stroke-width':5,pathLength:1,class:'draw',style:'--d:.4s'});
+  const a=40,b=60,ya=f(a),yb=f(b);
+  E('path',{d:`M${o.sx(a)},${o.sy(ya)} L${o.sx(b)},${o.sy(ya)} L${o.sx(b)},${o.sy(yb)} Z`,fill:'rgba(215,235,86,.75)',stroke:C.ink,'stroke-width':2,class:'fd',style:'--d:1.3s'},svg);
+  [[a,ya],[b,yb]].forEach(([x,y])=>{E('line',{x1:o.sx(x),x2:o.sx(x),y1:o.sy(y),y2:o.sy(0),stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);
+    E('line',{x1:o.sx(0),x2:o.sx(x),y1:o.sy(y),y2:o.sy(y),stroke:'#C9C9C4','stroke-width':1.5,'stroke-dasharray':'5 6'},svg);
+    E('circle',{cx:o.sx(x),cy:o.sy(y),r:8,fill:C.ink,class:'pop',style:'--d:1.2s'},svg);});
+  T(svg,(o.sx(a)+o.sx(b))/2,o.sy(ya)+30,'ΔI_B = 20 μA',{'text-anchor':'middle','font-size':19,'font-weight':700,class:'fd',style:'--d:1.5s'});
+  T(svg,o.sx(b)+14,(o.sy(ya)+o.sy(yb))/2+7,`ΔI_C = ${(yb-ya).toFixed(2)} mA`,{'font-size':19,'font-weight':700,class:'fd',style:'--d:1.5s'});
+  T(svg,o.sx(80)+10,o.sy(f(80))+40,'V_CE = 5 V',{'font-size':20,'font-weight':600,fill:C.teal});
+  T(svg,o.sx(4),o.sy(.9),'I_CEO',{'font-size':17,fill:C.grey});
+  const beta=(yb-ya)/(b-a)*1000;
+  const n=document.getElementById('tr-notes');
+  n.appendChild(H(`<div class="rv" style="--i:2"><p style="font-size:24px;font-weight:600;color:var(--grey)">Current gain, read from the slope</p>
+    <p style="font-size:30px;font-weight:600;margin-top:6px">β = h<sub>21e</sub> = ΔI<sub>C</sub> / ΔI<sub>B</sub></p>
+    <p style="font-size:170px;font-weight:800;letter-spacing:-.045em;line-height:1.05"><span data-count="${Math.round(beta)}">${Math.round(beta)}</span></p>
+    <p style="font-size:24px;color:#3A3A40">${(yb-ya).toFixed(2)} mA ÷ 20 μA</p></div>`));
+  const dm=H(`<div class="rv" style="--i:3;margin-top:28px;display:flex;align-items:center;gap:22px"><svg width="300" height="120" viewBox="0 0 300 120"></svg><p style="font-size:21px;line-height:1.4;color:#3A3A40;width:320px"><b style="color:var(--violet)">1</b> base electron lets <b>≈ ${Math.round(beta)}</b> electrons pass to the collector</p></div>`);
+  n.appendChild(dm);const s=dm.querySelector('svg');E('circle',{cx:14,cy:60,r:11,fill:C.violet},s);
+  let k=0;for(let r=0;r<6;r++)for(let c=0;c<18;c++){if(k>=Math.round(beta))break;E('circle',{cx:52+c*14,cy:22+r*16,r:5.5,fill:C.ink,class:'mdot',style:`--k:${k}`},s);k++;}
+  n.appendChild(H(`<div class="rv inkcard" style="--i:4;margin-top:26px;font-size:22px">Almost a straight line, so the CE stage is <span class="k">linear</span>. β drops at very small and very large I<sub>C</sub> and rises with temperature.</div>`));
+})();
+
+/* ================= SLIDE 14 · h-parameters ================= */
+(function(){const host=document.getElementById('hp');
+  const h11=M.nVT/40e-6, h21=M.beta*(1+5/M.VA), h22=M.beta*40e-6/M.VA;
+  const cards=[
+    ['h<sub>11e</sub>','Input resistance','ΔV<sub>BE</sub> / ΔI<sub>B</sub>','V<sub>CE</sub> = const',`${(h11/1000).toFixed(1)} kΩ`,'0.5–5 kΩ','input curve','in'],
+    ['h<sub>12e</sub>','Voltage feedback','ΔV<sub>BE</sub> / ΔV<sub>CE</sub>','I<sub>B</sub> = const','5·10⁻⁴','10⁻⁴–10⁻³','feedback curve','fb'],
+    ['h<sub>21e</sub>','Current gain (β)','ΔI<sub>C</sub> / ΔI<sub>B</sub>','V<sub>CE</sub> = const',`${Math.round(h21)}`,'50–300','transfer curve','tr'],
+    ['h<sub>22e</sub>','Output conductance','ΔI<sub>C</sub> / ΔV<sub>CE</sub>','I<sub>B</sub> = const',`${(h22*1e6).toFixed(0)} μS`,'10–100 μS','output curve','out']];
+  cards.forEach((c,i)=>{const x=96+i*(408+32);
+    const el=H(`<div class="abs rv" style="--i:${3+i};left:${x}px;top:376px;width:408px;height:600px;border-radius:24px;background:${i===2?'var(--t-lime)':'var(--t-grey)'};padding:26px 28px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:52px;font-weight:800;letter-spacing:-.03em">${c[0]}</span><span class="chip g" style="background:#fff">${c[6]}</span></div>
+      <p style="font-size:24px;font-weight:600;margin-top:2px">${c[1]}</p>
+      <svg width="352" height="200" viewBox="0 0 352 200" style="margin:16px 0 12px"></svg>
+      <p style="font-size:26px;font-weight:600">${c[2]}</p><p style="font-size:20px;color:var(--grey)">at ${c[3]}</p>
+      <div style="height:1px;background:rgba(15,15,17,.12);margin:16px 0 10px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:40px;font-weight:800;letter-spacing:-.03em">${c[4]}</span><span style="font-size:19px;color:var(--grey)">typ. ${c[5]}</span></div></div>`);
+    host.appendChild(el);const s=el.querySelector('svg');
+    E('rect',{x:0,y:0,width:352,height:200,rx:14,fill:'#fff'},s);
+    const ox=44,oy=176,w=290,h=150;L(s,[[ox,oy],[ox+w,oy]],{'stroke-width':2});L(s,[[ox,oy],[ox,oy-h]],{'stroke-width':2});
+    const ax={in:['V_BE','I_B'],fb:['V_CE','V_BE'],tr:['I_B','I_C'],out:['V_CE','I_C']}[c[7]];
+    T(s,ox+w,oy+20,ax[0],{'font-size':16,fill:C.grey,'text-anchor':'end'});T(s,ox+8,oy-h+4,ax[1],{'font-size':16,fill:C.grey});
+    let f,x1,x2;
+    if(c[7]==='in'){f=x=>Math.exp((x-1)*5.2);x1=.62;x2=.78;}
+    if(c[7]==='fb'){f=x=>.55+.08*x-.35*Math.exp(-x*14);x1=.35;x2=.85;}
+    if(c[7]==='tr'){f=x=>.08+.82*x;x1=.4;x2=.65;}
+    if(c[7]==='out'){f=x=>(.5+.14*x)*(1-Math.exp(-x*12));x1=.35;x2=.85;}
+    const X=x=>ox+x*w,Y=y=>oy-y*h*.95;
+    let d='';for(let j=0;j<=80;j++){const x=j/80;d+=(j?'L':'M')+X(x).toFixed(1)+','+Y(Math.min(1.02,f(x))).toFixed(1);}
+    if(c[7]==='out'){let d2='';for(let j=0;j<=80;j++){const x=j/80;d2+=(j?'L':'M')+X(x).toFixed(1)+','+Y((.25+.07*x)*(1-Math.exp(-x*12))).toFixed(1);}Pth(s,d2,{stroke:'#C9C9C4','stroke-width':2.5});}
+    if(c[7]==='fb'){let d2='';for(let j=0;j<=80;j++){const x=j/80;d2+=(j?'L':'M')+X(x).toFixed(1)+','+Y(.35+.08*x-.3*Math.exp(-x*14)).toFixed(1);}Pth(s,d2,{stroke:'#C9C9C4','stroke-width':2.5});}
+    E('path',{d:`M${X(x1)},${Y(f(x1))} L${X(x2)},${Y(f(x1))} L${X(x2)},${Y(f(x2))} Z`,fill:C.lime,stroke:C.ink,'stroke-width':1.5,class:'fd',style:'--d:1.1s'},s);
+    Pth(s,d,{stroke:C.ink,'stroke-width':3.5,pathLength:1,class:'draw',style:`--d:${.5+i*.12}s`});});
+})();
+
+/* ================= SLIDE 15 · summary ================= */
+(function(){const host=document.getElementById('sum-cards');
+  const cards=[['Structure','n⁺ emitter · thin base · wide collector','st'],['Modes','active · saturation · cutoff','md'],['CE curves','input · output · transfer','cv']];
+  cards.forEach((c,i)=>{const x=96+i*(352+24);const act=i===2;
+    const el=H(`<div class="abs rv ncard" style="--i:${2+i};left:${x}px;top:400px;width:352px;height:330px;padding:26px 28px;${act?'border:2px solid var(--lime)':''}">
+      <svg width="296" height="130" viewBox="0 0 296 130"></svg>
+      <p style="font-size:30px;font-weight:700;margin-top:18px">${c[0]}</p><p style="font-size:20px;color:var(--ngrey);line-height:1.4;margin-top:4px">${c[1]}</p></div>`);
+    host.appendChild(el);const s=el.querySelector('svg');
+    if(c[2]==='st'){[[0,110,'rgba(115,102,234,.5)'],[110,34,'rgba(215,235,86,.6)'],[144,152,'rgba(59,179,175,.5)']].forEach(([x,w,f])=>E('rect',{x,y:20,width:w,height:90,fill:f},s));E('rect',{x:0,y:20,width:296,height:90,fill:'none',stroke:'rgba(255,255,255,.5)','stroke-width':2},s);}
+    if(c[2]==='md'){[[0,'rgba(59,179,175,.6)'],[100,'rgba(215,235,86,.75)'],[200,'rgba(115,102,234,.7)']].forEach(([x,f],j)=>E('rect',{x:x,y:20,width:90,height:90,rx:16,fill:f},s));}
+    if(c[2]==='cv'){L(s,[[10,120],[290,120]],{stroke:'rgba(255,255,255,.5)','stroke-width':2});L(s,[[10,120],[10,6]],{stroke:'rgba(255,255,255,.5)','stroke-width':2});
+      [.35,.6,.85].forEach((k,j)=>{let d='';for(let q=0;q<=50;q++){const x=q/50;d+=(q?'L':'M')+(10+x*270).toFixed(1)+','+(120-k*100*(1-Math.exp(-x*10))*(1+.1*x)).toFixed(1);}Pth(s,d,{stroke:j===2?C.lime:'rgba(255,255,255,.6)','stroke-width':j===2?4:2.5,class:j===2?'glow':''});});}
+  });
+  host.appendChild(H(`<div class="abs rv" style="--i:5;left:96px;top:770px;width:1104px;display:flex;align-items:center">
+    <span class="chip" style="background:#2A2A30;color:#fff">01</span><span style="flex:1;height:2px;background:rgba(255,255,255,.2);margin:0 12px"></span>
+    <span class="chip" style="background:#2A2A30;color:#fff">02</span><span style="flex:1;height:2px;background:rgba(255,255,255,.2);margin:0 12px"></span>
+    <span class="chip l">03</span><span style="width:40px;height:2px;background:var(--lime);margin-left:12px"></span></div>`));
+  const checks=['Three doped regions, two p-n junctions','NPN and PNP differ in carriers and polarity','CE: high current, voltage and power gain, 180° shift','Active = amplifier; cutoff and saturation = switch','h-parameters are read straight from the static curves'];
+  const ch=document.getElementById('checks');
+  checks.forEach(t=>ch.appendChild(H(`<div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:16px"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#D7EB56" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size:23px;font-weight:500;line-height:1.35">${t}</span></div>`)));
+})();
+
+/* ================= navigation ================= */
+const slides=[...document.querySelectorAll('section')];let cur=0;
+const deck=document.getElementById('deck'),hud=document.getElementById('hud'),bar=document.getElementById('bar');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`scale(${s})`;deck.style.left=(innerWidth-1920*s)/2+'px';deck.style.top=(innerHeight-1080*s)/2+'px';}
+function countUp(sec){sec.querySelectorAll('[data-count]').forEach(el=>{const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0);const t0=performance.now()+350,dur=1100;
+  const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/dur));const e=1-Math.pow(1-p,4);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);};el.textContent=(0).toFixed(dec);requestAnimationFrame(step);});}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active');cur=i;const s=slides[cur];
+  void s.offsetWidth;s.classList.add('active');countUp(s);hud.textContent=(cur+1)+' / '+slides.length;bar.style.width=((cur+1)/slides.length*100)+'%';
+  if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});}catch(_){}}});
+addEventListener('click',e=>{if(e.clientX>innerWidth*.3)go(cur+1);else go(cur-1);});
+addEventListener('resize',fit);fit();
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>
